@@ -10,7 +10,7 @@ subtitle: |+
   </div>
 
 profile:
-  align: left
+  align: right
   image: D14556_Hendrych_w_1.jpg
   image_circular: false # crops the image to make it circular
   more_info: |
