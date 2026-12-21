@@ -23,7 +23,7 @@ show_divider: true
 {% assign cleaned_type = type_line | remove: 'Type:' | strip %}
 
 - {{ activity.year }} • **{{ activity.institution }}**{% if activity.location %}, {{ activity.location }}{% endif %}  
-   {% if cleaned_type != '' %}{{ cleaned_type }}{% endif %}{% if activity.linkitems %}
+  {% if cleaned_type != '' %}{{ cleaned_type }}{% endif %}{% if activity.linkitems %}
   {% for link in activity.linkitems %} • [[{{ link.linkname | downcase }}]]({{ link.link }}){% endfor %}{% endif %} • _{{ activity.title }}_
   {% endfor %}
   {% endif %}
@@ -52,8 +52,8 @@ show_divider: true
 
 {% for activity in seminars_list %}
 
-- {{ activity.year }} • **{{ activity.institution }}**{% if activity.location %}, {{ activity.location }}{% endif %}  
-   {% if activity.linkitems %}
+- {{ activity.year }} • **{{ activity.institution }}**{% if activity.location %}, {{ activity.location }}{% endif %}
+  {% if activity.linkitems %}
   {% for link in activity.linkitems %}• [[{{ link.linkname | downcase }}]]({{ link.link }}) {% endfor %}{% endif %}_{{ activity.title }}_
   {% endfor %}
   {% endif %}
@@ -69,7 +69,7 @@ show_divider: true
 {% for stay in stays_list %}
 
 - {{ stay.year }} • **{{ stay.institution }}**{% if stay.location %}, {{ stay.location }}{% endif %}  
-   {% if stay.description %}{{ stay.description | join: ' • ' }}{% endif %}
+  {% if stay.description %}{{ stay.description | join: ' • ' }}{% endif %}
   {% endfor %}
   {% endif %}
   {% endif %}
