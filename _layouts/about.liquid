@@ -15,37 +15,68 @@ layout: default
           {% endif %}
         </h1>
       </header>
+      {% assign profile_align = page.profile.align | default: 'right' %}
       <div class="row">
+        {% if profile_align == 'left' %}
+          <div class="col-md-3 profile">
+            {% if page.profile.image %}
+              {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+              {% if page.profile.image_circular %}
+                {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+              {% else %}
+                {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
+              {% endif %}
+              {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.2}}px, (min-width: 576px)
+        25vw, 90vw"{% endcapture %}
+              {%
+                include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
+                cache_bust=true
+              %}
+            {% endif %}
+            {% if page.profile.more_info %}
+              <div class="more-info">{{ page.profile.more_info }}</div>
+            {% endif %}
+            {% if page.social %}
+              <div class="social" style="margin-top: 1rem; text-align: center;">
+                <div class="contact-icons" style="font-size: 1.6rem;">{% social_links %}</div>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+
         <div class="col-md-9">
           {% if page.subtitle %}
             <p class="desc">{{ page.subtitle }}</p>
           {% endif %}
           <div class="clearfix">{{ content }}</div>
         </div>
-        <div class="col-md-3 profile">
-          {% if page.profile.image %}
-            {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-            {% if page.profile.image_circular %}
-              {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-            {% else %}
-              {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
+
+        {% if profile_align != 'left' %}
+          <div class="col-md-3 profile">
+            {% if page.profile.image %}
+              {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+              {% if page.profile.image_circular %}
+                {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+              {% else %}
+                {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
+              {% endif %}
+              {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.2}}px, (min-width: 576px)
+        25vw, 90vw"{% endcapture %}
+              {%
+                include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
+                cache_bust=true
+              %}
             {% endif %}
-            {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.2}}px, (min-width: 576px)
-      25vw, 90vw"{% endcapture %}
-            {%
-              include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-              cache_bust=true
-            %}
-          {% endif %}
-          {% if page.profile.more_info %}
-            <div class="more-info">{{ page.profile.more_info }}</div>
-          {% endif %}
-          {% if page.social %}
-            <div class="social" style="margin-top: 1rem; text-align: center;">
-              <div class="contact-icons" style="font-size: 1.6rem;">{% social_links %}</div>
-            </div>
-          {% endif %}
-        </div>
+            {% if page.profile.more_info %}
+              <div class="more-info">{{ page.profile.more_info }}</div>
+            {% endif %}
+            {% if page.social %}
+              <div class="social" style="margin-top: 1rem; text-align: center;">
+                <div class="contact-icons" style="font-size: 1.6rem;">{% social_links %}</div>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
       </div>
     {% else %}
       <header class="post-header">
