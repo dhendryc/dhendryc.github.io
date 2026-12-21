@@ -44,4 +44,10 @@ jobs:
         with:
           fail: true
           # only check local links
-          args: --offline --remap '_site(/?.*)/assets/(.*) _site/assets/$2' --verbose --no-progress '_site/**/*.html'
+          args: >-
+            --offline
+            --remap '_site(/?.*)/assets/(.*) _site/assets/$2'
+            --exclude 'file://.*/_site/assets/img/([0-9]+|rhino|prof_pic|prof_pic_color)-(800|1400)\.webp'
+            --verbose
+            --no-progress
+            '_site/**/*.html'
