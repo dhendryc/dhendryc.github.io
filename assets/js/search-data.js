@@ -454,7 +454,7 @@ ninja.data = [{
         title: 'LinkedIn',
         section: 'Socials',
         handler: () => {
-          window.open("https://www.linkedin.com/in/deborah-hendrych-29467720b# your LinkedIn user name", "_blank");
+          window.open("https://www.linkedin.com/in/deborah-hendrych-29467720b", "_blank");
         },
       },{
         id: 'social-orcid',
