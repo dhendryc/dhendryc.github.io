@@ -11,7 +11,7 @@ subtitle: |+
 
 profile:
   align: left
-  image: DF7224_Hendrych_1b.jpg
+  image: D14556_Hendrych_w_1.jpg
   image_circular: false # crops the image to make it circular
   more_info: |
     <p style="font-size: 0.65rem; line-height: 0.9;">&copy; 2021 Kauffmann Studios</small></p>
